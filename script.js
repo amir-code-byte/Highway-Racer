@@ -9,6 +9,9 @@ const scoreValue = document.getElementById("scoreValue");
 const startBtn = document.getElementById("startBtn");
 const restartBtn = document.getElementById("restartBtn");
 
+const leftBtn = document.getElementById("leftBtn");
+const rightBtn = document.getElementById("rightBtn");
+
 let score = 0;
 let isPlaying = false;
 let carX = (road.clientWidth - playerCar.offsetWidth) / 2;
@@ -19,6 +22,19 @@ playerCar.style.left = carX + "px";
 
 startBtn.addEventListener("click", startGame);
 restartBtn.addEventListener("click", startGame);
+
+leftBtn.addEventListener("click", () => moveCar("left"));
+rightBtn.addEventListener("click", () => moveCar("right"));
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "ArrowLeft") {
+        moveCar("left");
+    }
+
+    if (e.key === "ArrowRight") {
+        moveCar("right");
+    }
+});
 
 function startGame() {
     resetGame();
@@ -37,7 +53,7 @@ engineSound.play().catch(err => console.log("Engine sound error:", err)); //
 
     obstacleInterval = setInterval(spawnObstacle, 1200);
 
-    document.addEventListener("keydown", moveCar);
+    
 }
 
 
@@ -55,14 +71,17 @@ playerCar.style.left = carX + "px";
     clearInterval(obstacleInterval);
 }
 
-function moveCar(e) {
+function moveCar(direction) {
     if (!isPlaying) return;
 
-    if (e.key === "ArrowLeft" && carX > 20) {
-        carX -= 25;
+    const maxX = road.clientWidth - playerCar.offsetWidth;
+
+    if (direction === "left") {
+        carX = Math.max(0, carX - 25);
     }
-    if (e.key === "ArrowRight" && carX < 245) {
-        carX += 25;
+
+    if (direction === "right") {
+        carX = Math.min(maxX, carX + 25);
     }
 
     playerCar.style.left = carX + "px";
