@@ -1,36 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Highway Racer • Web Mini Game</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <div class="game-container">
 
-        
+
         <div class="road" id="road">
             <div class="car" id="playerCar"></div>
         </div>
 
-        
+        <!-- Car control buttons -->
+        <button id="leftBtn" class="control-btn">◀ Left</button>
+        <button id="rightBtn" class="control-btn">Right ▶</button>
+
         <div class="score-board" id="scoreBoard">
             Score: <span id="scoreValue">0</span>
         </div>
 
-       
+
         <button id="startBtn" class="game-btn">Start Game</button>
         <button id="restartBtn" class="game-btn" hidden>Restart</button>
 
     </div>
 
-  <audio id="engineSound" src="assets/sounds/engine.mp3" ></audio>
-<audio id="crashSound" src="assets/sounds/crash.mp3"></audio>
-<audio id="passSound" src="assets/sounds/pass.mp3"></audio>
+    <audio id="engineSound" src="assets/sounds/engine.mp3" loop></audio>
+    <audio id="crashSound" src="assets/sounds/crash.mp3"></audio>
+    <audio id="passSound" src="assets/sounds/pass.mp3"></audio>
 
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
+
 </html>
